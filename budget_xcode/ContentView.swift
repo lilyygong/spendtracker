@@ -1,24 +1,40 @@
-//
-//  ContentView.swift
-//  budget_xcode
-//
-//  Created by Lily Gong on 3/28/26.
-//
-
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
+    @AppStorage("isSignedIn") private var isSignedIn = false
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+
+    @State private var hasCheckedKeychain = false
+    @State private var keychainHasUser = false
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Group {
+            if !hasCheckedKeychain {
+                ProgressView()
+            } else if !isSignedIn && !keychainHasUser {
+                SignInView()
+            } else if !hasCompletedOnboarding {
+                OnboardingView()
+            } else {
+                MainTabView()
+            }
         }
-        .padding()
+        .onAppear {
+            restoreSession()
+        }
+    }
+
+    private func restoreSession() {
+        if let userID = KeychainHelper.load(key: "appleUserID"), !userID.isEmpty {
+            keychainHasUser = true
+            isSignedIn = true
+        }
+        hasCheckedKeychain = true
     }
 }
 
 #Preview {
     ContentView()
+        .modelContainer(PreviewContainer.shared)
 }

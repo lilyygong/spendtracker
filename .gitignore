@@ -1,0 +1,21 @@
+# Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Build artifacts
+build/
+*.app
+*.ipa
+
+# System files
+.DS_Store
+*.swp
+*~
+
+# Logs
+*.xcactivitylog
+*.xcresult
+
+# Misc
+.derived-data-log-*
